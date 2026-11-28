@@ -1,4 +1,3 @@
-
 name: Build BYCSM APK
 
 on:
@@ -25,10 +24,12 @@ jobs:
       - name: Flutter Doctor
         run: flutter doctor
 
+      - name: Create Android Project
+        run: flutter create --platforms=android .
+
       - name: Install Dependencies
         run: flutter pub get
-      - name: Create Android project files
-        run: flutter create --platforms=android .
+
       - name: Generate BYCSM Launcher Icon
         run: dart run flutter_launcher_icons
 
