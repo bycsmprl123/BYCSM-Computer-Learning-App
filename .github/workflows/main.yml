@@ -24,8 +24,7 @@ jobs:
       - name: Flutter Doctor
         run: flutter doctor
 
-      - name: Create Android Project
-        run: flutter create --platforms=android .
+      run: flutter create --project-name bycsm_computer_learning_app --platforms=android .
 
       - name: Install Dependencies
         run: flutter pub get
