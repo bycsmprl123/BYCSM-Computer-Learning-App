@@ -22,22 +22,30 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Flutter Doctor
-        run: flutter doctor
+      - name: Check Project
+        run: |
+          pwd
+          ls -la
+          test -f pubspec.yaml
 
       - name: Create Android Project
         run: flutter create --project-name bycsm_computer_learning_app --platforms=android .
 
+      - name: Verify Android Manifest
+        run: |
+          ls -la android/app/src/main/
+          test -f android/app/src/main/AndroidManifest.xml
+
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Generate BYCSM Launcher Icon
+      - name: Generate App Icon
         run: dart run flutter_launcher_icons
 
-      - name: Build Release APK
+      - name: Build APK
         run: flutter build apk --release
 
-      - name: Upload BYCSM APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BYCSM-APK
