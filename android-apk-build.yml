@@ -8,9 +8,9 @@ on:
       - main
     paths:
       - 'lib/**'
+      - 'assets/**'
       - 'android/**'
       - 'pubspec.yaml'
-      - 'app_icon.png'
       - '.github/workflows/**'
 
 jobs:
@@ -24,17 +24,21 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-              - name: Restore Android Project
-        run: flutter create --platforms=android .
           flutter-version: '3.24.0'
           channel: stable
           cache: true
 
-      - name: Check Project Files 
-        run: |test -f app_icon.png
+      - name: Check Project Files
+        run: |
           test -f pubspec.yaml
           test -f lib/main.dart
           test -f assets/app_icon.png
+
+      - name: Create Android Project
+        run: flutter create --project-name bycsm_computer_learning_app --platforms=android .
+
+      - name: Verify Android Files
+        run: test -f android/app/src/main/AndroidManifest.xml
 
       - name: Install Dependencies
         run: flutter pub get
@@ -52,3 +56,4 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 7
+
