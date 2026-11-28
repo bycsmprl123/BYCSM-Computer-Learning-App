@@ -45,6 +45,9 @@ jobs:
 
       - name: Verify Android Files
         run: test -f android/app/src/main/AndroidManifest.xml
+      - name: Fix Gradle Version
+        run: |
+          sed -i 's/gradle-[0-9.]*-bin.zip/gradle-8.4-bin.zip/' android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Install Dependencies
         run: flutter pub get
