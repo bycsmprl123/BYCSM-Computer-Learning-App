@@ -6,12 +6,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'lib/**'
-      - 'assets/**'
-      - 'android/**'
-      - 'pubspec.yaml'
-      - '.github/workflows/**'
 
 jobs:
   build:
@@ -32,9 +26,8 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: stable
-          cache: true
 
-      - name: Check Project Files
+      - name: Check Files
         run: |
           test -f pubspec.yaml
           test -f lib/main.dart
@@ -43,25 +36,21 @@ jobs:
       - name: Create Android Project
         run: flutter create --project-name bycsm_computer_learning_app --platforms=android .
 
-      - name: Verify Android Files
-        run: test -f android/app/src/main/AndroidManifest.xml
-      - name: Fix Gradle Version
+      - name: Set Gradle Version
         run: |
           sed -i 's/gradle-[0-9.]*-bin.zip/gradle-8.4-bin.zip/' android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Generate BYCSM Launcher Icon
+      - name: Generate Icon
         run: dart run flutter_launcher_icons
 
-      - name: Build Release APK
+      - name: Build APK
         run: flutter build apk --release
 
-      - name: Upload BYCSM APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BYCSM-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-          if-no-files-found: error
-          retention-days: 7
