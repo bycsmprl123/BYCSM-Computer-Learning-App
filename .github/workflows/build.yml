@@ -1,3 +1,4 @@
+
 name: Build BYCSM APK
 
 on:
@@ -11,14 +12,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -26,13 +21,15 @@ jobs:
           flutter-version: '3.24.0'
           channel: stable
 
-      - name: Repair Android Project
-        run: flutter create --platforms=android --org com.by .
+      - name: Fix Android Project
+        run: |
+          rm -rf android
+          flutter create --platforms=android --project-name bycsm_computer_learning_app .
 
       - name: Get Dependencies
         run: flutter pub get
 
-      - name: Build Release APK
+      - name: Build APK
         run: flutter build apk --release
 
       - name: Upload APK
